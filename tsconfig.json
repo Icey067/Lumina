@@ -30,5 +30,10 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "noEmit": true
-  }
+  },
+  "exclude": [
+    "server",
+    "node_modules",
+    "dist"
+  ]
 }

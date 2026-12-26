@@ -6,7 +6,7 @@ import MapContainer from './components/MapContainer';
 import Messenger from './components/Messenger';
 import ProfileModal from './components/ProfileModal';
 import { LostFoundItem, User } from './types';
-import { loginWithGoogle, onAuthChange, createItem, deleteItem, getOrCreateConversation } from './services/firebase';
+import { loginWithGoogle, logoutUser, onAuthChange, createItem, deleteItem, getOrCreateConversation } from './services/firebase';
 import { X, Trash2, MessageCircle, Loader2 } from 'lucide-react';
 
 // Use a simple view-based router since we are in a single-file environment primarily
@@ -43,9 +43,15 @@ const App: React.FC = () => {
     }
   };
 
-  const handleLogout = () => {
-    setUser(null);
-    setCurrentView('dashboard');
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+    } catch (e) {
+      console.error("Logout failed", e);
+    } finally {
+      setUser(null);
+      setCurrentView('dashboard');
+    }
   };
 
   const handleSubmitReport = async (item: Omit<LostFoundItem, 'id'>) => {

@@ -1,88 +1,82 @@
-# Lumina · Campus lost and found
+# Lumina
 
 **1st place · GDG TechSprint 2026 · Team EDTA**
 
-[Open CampusFind](https://campusfind-7a340.web.app/) · [Case study](https://icey-portfolio.vercel.app/projects/lumina) · [Local setup](#local-setup)
+[Case study](https://icey-portfolio.vercel.app/projects/lumina) · [Hosted app (CampusFind)](https://campusfind-7a340.web.app/)
 
-Lumina helps students connect a lost-item description with a photo someone else posted. The hosted app still uses its original name, **CampusFind**.
+A campus lost-and-found web application where students report lost or found items with photos, AI-assisted descriptions, interactive map pins, and direct messaging.
 
-## Try the workflow
+> **Note:** The hosted app still uses its original name, **CampusFind** ([campusfind-7a340.web.app](https://campusfind-7a340.web.app/)).
 
-1. Browse the feed and filter by **Lost**, **Found** or category.
-2. Compare a description such as “black earbuds near the library” with photos and pinned locations.
-3. For a new report, sign in with Google. A finder can attach a photo, review the suggested details and pin the location on a map.
+## Features
 
-A candidate match is a lead. Verify ownership before handing anything over. Keep identifying details private so the owner can confirm them.
+- **Lost & Found Feed**: Browse reported items and filter by status (**All**, **Lost**, **Found**), category, or your own posts (`Dashboard.tsx`, `ProfileModal.tsx`).
+- **3-Step Item Reporting**: Upload a photo, answer follow-up questions from **Sherlock AI** (powered by Gemini) to generate an item description, and pin the location on a TomTom map (`ReportForm.tsx`, `SherlockAgent.tsx`).
+- **Map Previews & Pinning**: Interactive location selection when reporting and read-only map previews on item details (`MapContainer.tsx`).
+- **Direct Messaging**: Real-time 1-on-1 chat between item owners and finders (`Messenger.tsx`).
+- **Google Authentication & Profiles**: Sign in with Google via Firebase Auth, edit your display name, view your reports, or delete posts/accounts (`services/firebase.ts`, `ProfileModal.tsx`). Falls back to an in-memory mock mode when `VITE_FIREBASE_API_KEY` is not configured.
 
-## How matching works
-
-```mermaid
-flowchart TD
-  A[Item photo] --> B[Gemini suggests item details]
-  B --> C[Review report]
-  D[TomTom map pin] --> C
-  C --> E[Firestore]
-  F[Lost report] --> E
-  E --> G[React feed]
-  G --> H[Compare candidate matches]
-```
-
-AI-generated descriptions can miss distinguishing details. Check the category, location and photo manually, especially when the app uses fallback data.
-
-## Technology stack
+## Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
-| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS |
-| **Backend & Auth** | Firebase (Auth, Firestore, Hosting) |
-| **AI Integration** | Gemini API |
-| **Geospatial** | TomTom Maps Web SDK |
-| **UI Components** | Lucide React Icons |
+| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS (CDN), Lucide React |
+| **Backend & Auth** | Firebase (Authentication, Cloud Firestore, Hosting) |
+| **AI** | Google Gemini (`@google/generative-ai`, `@google/genai`) |
+| **Maps** | TomTom Maps Web SDK (`@tomtom-international/web-sdk-maps`) |
 
----
+*(An experimental Express + SQLite backend also exists in `server/`, though the frontend currently uses `services/firebase.ts`.)*
 
-## Local setup
+## Local Setup
 
 ### Prerequisites
-- Node.js (v18+)
-- Google AI Studio API Key ([Gemini](https://aistudio.google.com/))
-- Firebase Project setup
-- TomTom Developer Key ([TomTom](https://developer.tomtom.com/))
 
-### Installation
+- Node.js (v18+) and npm
+- A **Firebase** project with Google Sign-In enabled and Cloud Firestore configured (note: `services/firebase.ts` currently points to the `campusfind-7a340` project config; update `firebaseConfig` if using your own project)
+- A **Gemini API** key from [Google AI Studio](https://aistudio.google.com/)
+- A **TomTom** Maps API key from the [TomTom Developer Portal](https://developer.tomtom.com/)
 
-1.  **Clone the Repo**
-    ```bash
-    git clone https://github.com/Icey067/Lumina.git
-    cd Lumina
-    ```
+### Steps
 
-2.  **Install Dependencies**
-    ```bash
-    npm install
-    ```
+1. **Clone and install dependencies**
+   ```bash
+   git clone https://github.com/Icey067/Lumina.git
+   cd Lumina
+   npm install
+   ```
 
-3.  **Environment Setup**
-    Create a `.env.local` in the root:
-    ```env
-    VITE_FIREBASE_API_KEY=your_key
-    VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
-    VITE_FIREBASE_PROJECT_ID=your_project_id
-    VITE_GEMINI_API_KEY=your_key
-    VITE_TOMTOM_API_KEY=your_key
-    ```
+2. **Configure environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in `.env.local`:
+   ```env
+   VITE_FIREBASE_API_KEY=your_firebase_key
+   VITE_GEMINI_API_KEY=your_gemini_api_key
+   VITE_TOMTOM_API_KEY=your_tomtom_api_key
+   ```
+   > Vite exposes `VITE_`-prefixed variables to the browser. Use restricted development keys for local testing. If `VITE_FIREBASE_API_KEY` is omitted or left as `your_firebase_key`, the app runs in local mock mode.
 
-    Vite exposes variables prefixed with `VITE_` to the browser. Keep privileged credentials on a server and use restricted development keys for local testing.
+3. **Start the dev server**
+   ```bash
+   npm run dev
+   ```
+   The app runs on port `3000` (`http://localhost:3000`).
 
-4.  **Launch Development**
-    ```bash
-    npm run dev
-    ```
+4. **Build for production**
+   ```bash
+   npm run build
+   npm run preview
+   ```
 
----
+## Contributing
 
-## Roadmap
-- [ ] **Push Notifications**: Real-time alerts when a smart match is found.
-- [ ] **Verified Pickup**: QR-code based handoff system to verify item return.
-- [ ] **Predictive Hotspots**: Heatmaps of where items are most commonly lost.
-- [ ] **Multi-Campus Support**: Scaling the infrastructure for multiple universities.
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, branch naming, and PR guidelines.
+
+## Maintainer
+
+- **Aaditya** ([@Icey067](https://github.com/Icey067))
+
+## License
+
+This project is licensed under the [MIT License](LICENSE) — Copyright (c) 2026 Team EDTA.
