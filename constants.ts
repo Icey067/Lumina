@@ -1,7 +1,7 @@
 // In a real app, these would come from process.env
 // The prompt specifies assuming process.env.API_KEY is available.
 
-export const APP_NAME = "CampusFind";
+export const APP_NAME = "Lumina";
 
 export const CATEGORIES = [
   "Electronics",

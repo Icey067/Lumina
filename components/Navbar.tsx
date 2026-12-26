@@ -21,7 +21,7 @@ const Navbar: React.FC<NavbarProps> = ({ user, onLogin, onLogout, onOpenProfile,
           <div className="bg-campus-600 text-white p-1.5 rounded-lg">
             <MapPin size={20} />
           </div>
-          <span className="text-xl font-bold text-gray-900 tracking-tight">CampusFind</span>
+          <span className="text-xl font-bold text-gray-900 tracking-tight">Lumina</span>
         </div>
 
         {/* Mobile Nav Links */}

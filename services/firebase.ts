@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc, where, onSnapshot, serverTimestamp, setDoc, updateDoc, getDoc, limit } from 'firebase/firestore';
 import { LostFoundItem, User, Message, Conversation } from '../types';
 import { MOCK_ITEMS } from '../constants';
@@ -52,6 +52,11 @@ export const loginWithGoogle = async (): Promise<User> => {
     email: user.email,
     photoURL: user.photoURL
   };
+};
+
+export const logoutUser = async (): Promise<void> => {
+  if (isMock || !auth) return;
+  await signOut(auth);
 };
 
 export const onAuthChange = (callback: (user: User | null) => void) => {
